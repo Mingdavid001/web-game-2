@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#ff9b52">
+  <title>美食大逃脱</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="sky-decor sky-decor--one" aria-hidden="true"></div>
+  <div class="sky-decor sky-decor--two" aria-hidden="true"></div>
+  <div class="cloud cloud--one" aria-hidden="true"></div>
+  <div class="cloud cloud--two" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">幼儿课堂离线版</p>
+        <h1>美食大逃脱</h1>
+        <p class="hero-text">
+          按底部方向键规划逃脱路线，躲避石头障碍，收集美味食物，跑进小房子获得胜利！
+        </p>
+      </div>
+
+      <div class="control-cluster" aria-label="游戏控制区">
+        <div class="mode-switch" role="group" aria-label="模式切换">
+          <button id="singleModeBtn" class="control-btn control-btn--mode is-active" type="button">单人模式</button>
+          <button id="duoModeBtn" class="control-btn control-btn--mode" type="button">双人模式</button>
+        </div>
+
+        <div class="action-row">
+          <button id="resetBtn" class="control-btn control-btn--primary" type="button">重新开始</button>
+          <button id="soundBtn" class="control-btn control-btn--secondary" type="button" aria-pressed="true">声音开</button>
+        </div>
+
+        <div class="info-pills">
+          <div class="info-pill">
+            <span class="pill-label">当前模式</span>
+            <strong id="modeText">单屏逃脱</strong>
+          </div>
+          <div class="info-pill">
+            <span class="pill-label">目标</span>
+            <strong id="goalText">收集美食并到达出口</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="notice-bar" aria-live="polite">
+      <div class="notice-icon">★</div>
+      <p id="globalHint">点击底部方向键输入蓝色箭头路线，再点确定路径。躲避石头障碍！</p>
+    </section>
+
+    <main>
+      <section id="boards" class="boards" aria-label="游戏地图区域"></section>
+    </main>
+  </div>
+
+  <template id="boardTemplate">
+    <article class="board-card">
+      <header class="board-head">
+        <div class="player-badge">
+          <span class="player-badge__dot"></span>
+          <div>
+            <p class="player-badge__label"></p>
+            <strong class="player-badge__sub"></strong>
+          </div>
+        </div>
+
+        <div class="score-badges">
+          <div class="score-badge">
+            <span>美食积分</span>
+            <strong class="board-score">0</strong>
+          </div>
+          <div class="score-badge">
+            <span>当前路线</span>
+            <strong class="board-steps">待输入</strong>
+          </div>
+        </div>
+      </header>
+
+      <div class="stamp-panel">
+        <div class="stamp-panel__title">
+          <span>美食收集进度</span>
+          <strong class="board-status"></strong>
+        </div>
+        <div class="stamp-strip"></div>
+      </div>
+
+      <div class="board-stage">
+        <div class="board-grid" role="grid" aria-label="逃脱地图"></div>
+      </div>
+
+      <section class="board-controls">
+        <div class="board-avatar-switch" role="group" aria-label="角色切换"></div>
+
+        <div class="direction-pad" role="group" aria-label="方向控制">
+          <button class="dir-btn dir-btn--up" type="button" data-action="direction" data-direction="up" aria-label="向上">↑</button>
+          <button class="dir-btn dir-btn--left" type="button" data-action="direction" data-direction="left" aria-label="向左">←</button>
+          <button class="dir-btn dir-btn--right" type="button" data-action="direction" data-direction="right" aria-label="向右">→</button>
+          <button class="dir-btn dir-btn--down" type="button" data-action="direction" data-direction="down" aria-label="向下">↓</button>
+        </div>
+
+        <div class="route-actions" role="group" aria-label="路径操作">
+          <button class="route-btn route-btn--confirm" type="button" data-action="confirm">确定路径</button>
+          <button class="route-btn route-btn--undo" type="button" data-action="undo">撤回上一步</button>
+        </div>
+      </section>
+
+      <footer class="board-foot">
+        <div class="arrow-counter">
+          <span class="arrow-counter__label">箭头数</span>
+          <strong class="board-arrow-count">0</strong>
+        </div>
+        <p class="board-tip"></p>
+      </footer>
+    </article>
+  </template>
+
+  <script src="./script.js"></script>
+</body>
+</html>
