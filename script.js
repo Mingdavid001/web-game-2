@@ -24,7 +24,7 @@ const EXIT_ASSET = "./assets/obstacle/house.jpg";
 const EXIT_POS = { row: 0, col: 6 };
 
 // 食物名称（中英文混合，更适合幼儿）
-const FOOD_NAMES = ["汉堡包", "薯条", "冰淇淋", "甜甜圈", "蛋糕"];
+const FOOD_NAMES = ["河口凉皮", "史口烧鸡", "广饶肴驴肉", "黄河口大闸蟹", "利津水煎包"];
 
 // 角色图片
 const CHARACTER_ASSETS = [
@@ -64,7 +64,7 @@ const PLAYER_CONFIG = [
   {
     id: "p1",
     label: "1",
-    name: "小馋猫",
+    name: "小男孩",
     sub: "蓝色路线",
     theme: "blue",
     start: { row: 4, col: 0 }
@@ -72,7 +72,7 @@ const PLAYER_CONFIG = [
   {
     id: "p2",
     label: "2",
-    name: "小饿猫",
+    name: "小女孩",
     sub: "绿色路线",
     theme: "green",
     start: { row: 4, col: 0 }
